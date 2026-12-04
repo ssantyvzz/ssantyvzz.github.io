@@ -130,6 +130,10 @@ a{color:inherit}
 .p1 .project-art{background:linear-gradient(135deg,#0a84ff,#7a5cff)}
 .p2 .project-art{background:linear-gradient(135deg,#ff5c93,#7a5cff)}
 .p3 .project-art{background:linear-gradient(135deg,#2ec4b6,#0a84ff)}
+.p4 .project-art{background:linear-gradient(135deg,#9146ff,#ff5c93)}
+.p5 .project-art{background:linear-gradient(135deg,#0a84ff,#2ec4b6)}
+.p6 .project-art{background:linear-gradient(135deg,#ff9f43,#ff5c93)}
+.p7 .project-art{background:linear-gradient(135deg,#5b6cff,#2ec4b6)}
 .project-content{display:flex;flex-direction:column;flex:1;padding:20px 22px 24px}
 .project h3{margin:0;font-size:1.35rem;font-weight:800;line-height:1.2}
 .project-sub{margin:2px 0 10px;color:var(--muted);font-size:.92rem;font-weight:600}

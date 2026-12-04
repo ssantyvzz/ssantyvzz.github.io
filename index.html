@@ -130,68 +130,87 @@
     <section id="skills" class="section skills">
       <div class="container">
         <h2 class="section-title">Habilidades técnicas</h2>
-        <div class="skills-grid reveal">
-          <div class="skill">Node.js</div>
-          <div class="skill">MySQL</div>
-          <div class="skill">HTML / CSS / JavaScript</div>
-          <div class="skill">Java / C#</div>
-          <div class="skill">.NET</div>
-          <div class="skill">Python / C++</div>
-          <div class="skill">Diseño de BD y optimización SQL</div>
-          <div class="skill">Git / GitHub</div>
-          <div class="skill">Google Cloud</div>
-          <div class="skill">APIs / REST</div>
-        </div>
+          <div class="skill-group reveal"><h3>Lenguajes</h3><div class="skills-grid"><div class="skill">Python</div><div class="skill">C#</div><div class="skill">JavaScript</div><div class="skill">Java</div><div class="skill">SQL</div></div></div>
+          <div class="skill-group reveal"><h3>Web y backend</h3><div class="skills-grid"><div class="skill">Node.js</div><div class="skill">Express.js</div><div class="skill">.NET (Windows Forms)</div><div class="skill">HTML5 / CSS3</div><div class="skill">Tailwind CSS</div></div></div>
+          <div class="skill-group reveal"><h3>Bases de datos</h3><div class="skills-grid"><div class="skill">MySQL</div><div class="skill">Stored procedures y triggers</div><div class="skill">Google Cloud SQL</div><div class="skill">MongoDB</div></div></div>
+          <div class="skill-group reveal"><h3>Herramientas y hardware</h3><div class="skills-grid"><div class="skill">Git / GitHub</div><div class="skill">Visual Studio</div><div class="skill">Google Cloud</div><div class="skill">Raspberry Pi 5</div><div class="skill">LangChain</div><div class="skill">Flet</div><div class="skill">CustomTkinter</div><div class="skill">iText / EPPlus</div><div class="skill">PyInstaller</div><div class="skill">Windows API (COM)</div></div></div>
       </div>
     </section>
 
     <section id="projects" class="section projects">
       <div class="container">
         <h2 class="section-title">Proyectos destacados</h2>
-
         <div class="project-list">
           <article class="project p1 reveal">
+            <div class="project-art"><i class="fa fa-microphone"></i></div>
+            <div class="project-content">
+              <h3>GAMMA Assistant «Sara»</h3>
+              <p class="project-sub">Asistente domótico por voz · Solo</p>
+              <p>Asistente para el hogar que controla dispositivos con comandos de voz y responde consultas generales en tiempo real. Diseñé y construí todo el sistema, desde los requerimientos hasta el despliegue en Raspberry Pi 5.</p>
+              <ul class="project-points"><li>Una sola orden controla varios dispositivos en varias ubicaciones, con exclusiones como «todo excepto la sala».</li><li>Deduce el contexto cuando falta información y tolera errores de transcripción con fuzzy matching.</li><li>Rutinas que encadenan acciones y memoria conversacional entre sesiones.</li><li>Arquitectura modular con respaldo de voz sin conexión, estado persistente y registro de eventos por niveles.</li></ul>
+              <ul class="tags"><li>Python</li><li>Raspberry Pi 5</li><li>Zigbee</li><li>NLU / STT / TTS</li></ul>
+              <a class="btn btn-white btn-sm" href="mailto:santiagovelazquezcano2004@gmail.com?subject=Documentaci%C3%B3n%20GAMMA%20Assistant"><span><i class="fa fa-envelope"></i> Solicitar documentación</span></a>
+            </div>
+          </article>
+          <article class="project p2 reveal">
             <div class="project-art"><i class="fa fa-newspaper"></i></div>
             <div class="project-content">
               <h3>ForoLince</h3>
-              <p class="project-sub">Plataforma web de noticias y eventos académicos</p>
-              <p>
-                Gestión y publicación de noticias y eventos, con autenticación y
-                control de acceso por roles (Alumno, Profesor y Administrador).
-                Desplegada en Google Cloud con App Engine y Cloud Build, y base
-                de datos MySQL en Cloud SQL.
-              </p>
-              <ul class="tags">
-                <li>Node.js</li><li>Express.js</li><li>MySQL</li><li>Cloud SQL</li><li>Google Cloud</li>
-              </ul>
-              <a class="btn btn-yellow btn-sm" href="https://github.com/ssantyvzz/ForoLince" target="_blank" rel="noopener"><span>Repositorio</span></a>
+              <p class="project-sub">Plataforma de noticias y eventos académicos · Equipo</p>
+              <p>Plataforma institucional con acceso por roles (Alumno, Profesor y Administrador). Fui responsable del esquema relacional en MySQL y de la lógica de negocio con stored procedures y triggers. Desplegada en Google Cloud.</p>
+              <ul class="tags"><li>Node.js</li><li>Express.js</li><li>MySQL</li><li>Google Cloud</li></ul>
+              <a class="btn btn-yellow btn-sm" href="https://github.com/ssantyvzz/ForoLince" target="_blank" rel="noopener"><span><i class="fab fa-github"></i> Repositorio</span></a>
             </div>
           </article>
-
-          <article class="project p2 reveal">
+          <article class="project p3 reveal">
             <div class="project-art"><i class="fa fa-file-pdf"></i></div>
             <div class="project-content">
-              <h3>Lector de Kardex Académico</h3>
-              <p class="project-sub">Aplicación de escritorio</p>
-              <p>
-                Extrae y estructura información académica desde Kardex en PDF
-                para exportarla a formatos como Excel.
-              </p>
-              <ul class="tags"><li>C#</li><li>.NET</li><li>Windows Forms</li></ul>
-              <a class="btn btn-yellow btn-sm" href="https://github.com/ssantyvzz/KardexRead" target="_blank" rel="noopener"><span>Repositorio</span></a>
+              <h3>KardexRead</h3>
+              <p class="project-sub">Extractor de kárdex a Excel · Solo</p>
+              <p>App de escritorio para Windows que extrae texto de kárdex en PDF, lo normaliza con patrones y lo exporta a hojas de cálculo .xlsx.</p>
+              <ul class="tags"><li>C#</li><li>.NET</li><li>Windows Forms</li><li>iText</li><li>EPPlus</li></ul>
+              <a class="btn btn-yellow btn-sm" href="https://github.com/ssantyvzz/KardexRead" target="_blank" rel="noopener"><span><i class="fab fa-github"></i> Repositorio</span></a>
             </div>
           </article>
-
-          <article class="project p3 reveal">
-            <div class="project-art"><i class="fa fa-lightbulb"></i></div>
+          <article class="project p4 reveal">
+            <div class="project-art"><i class="fa fa-bell"></i></div>
             <div class="project-content">
-              <h3>Iluminación inteligente del hogar</h3>
-              <p class="project-sub">Solución IoT</p>
-              <p>
-                Control de focos inteligentes desde una interfaz web, con
-                registro de eventos en una base de datos local.
-              </p>
-              <ul class="tags"><li>Node.js</li><li>SQL local</li><li>Linux</li><li>Integración de APIs</li></ul>
+              <h3>NotyStream</h3>
+              <p class="project-sub">Notificaciones de Twitch · Solo</p>
+              <p>Aplicación ligera en la bandeja del sistema que envía notificaciones nativas cuando los canales que sigues inician transmisión.</p>
+              <ul class="tags"><li>Python</li><li>Windows System Tray</li></ul>
+              <a class="btn btn-yellow btn-sm" href="https://github.com/ssantyvzz/NotyStream" target="_blank" rel="noopener"><span><i class="fab fa-github"></i> Repositorio</span></a>
+            </div>
+          </article>
+          <article class="project p5 reveal">
+            <div class="project-art"><i class="fa fa-volume-high"></i></div>
+            <div class="project-content">
+              <h3>VolumeWin</h3>
+              <p class="project-sub">Mezclador de volumen · Solo · <span class="badge">En desarrollo</span></p>
+              <p>Mezclador de volumen para Windows que vive en la bandeja del sistema, con diseño estilo Windows 11. Controla el volumen maestro y el de cada aplicación. Se hará público al terminar su migración a C# y .NET 10.</p>
+              <ul class="project-points"><li>Medidores de nivel e iconos por aplicación, presets (también desde la bandeja) y apps favoritas.</li><li>Atajo global Ctrl+Alt+V con la API nativa de Windows, inicio con el sistema e instancia única.</li><li>Tema claro/oscuro y color de acento que siguen la configuración de Windows.</li><li>Integración directa con Core Audio (COM), distribución como .exe con PyInstaller y registro de errores.</li></ul>
+              <ul class="tags"><li>Python</li><li>CustomTkinter</li><li>pycaw</li><li>Core Audio (COM)</li><li>PyInstaller</li><li>C# / .NET 10</li></ul>
+              <span class="btn btn-sm btn-private"><span><i class="fa fa-lock"></i> Repositorio privado</span></span>
+            </div>
+          </article>
+          <article class="project p6 reveal">
+            <div class="project-art"><i class="fa fa-globe"></i></div>
+            <div class="project-content">
+              <h3>Gamma System · Landing page</h3>
+              <p class="project-sub">Sitio corporativo · Equipo</p>
+              <p>Sitio informativo para mejorar la presencia digital de la empresa y captar clientes. Desarrollé cerca del 80% del código a partir de diseños de UI en Figma.</p>
+              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Figma</li></ul>
+              <span class="btn btn-sm btn-private"><span><i class="fa fa-lock"></i> Repositorio privado</span></span>
+            </div>
+          </article>
+          <article class="project p7 reveal">
+            <div class="project-art"><i class="fa fa-code"></i></div>
+            <div class="project-content">
+              <h3>Portafolio web</h3>
+              <p class="project-sub">Este sitio · Solo</p>
+              <p>Sitio personal con diseño de cristal líquido, modo claro y oscuro, publicado con GitHub Pages.</p>
+              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li></ul>
+              <a class="btn btn-yellow btn-sm" href="https://github.com/ssantyvzz/ssantyvzz.github.io" target="_blank" rel="noopener"><span><i class="fab fa-github"></i> Repositorio</span></a>
             </div>
           </article>
         </div>
