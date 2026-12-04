@@ -130,7 +130,7 @@
       <div class="container">
         <h2 class="section-title">Habilidades técnicas</h2>
           <div class="skill-group reveal"><h3>Lenguajes</h3><div class="skills-grid"><div class="skill">Python</div><div class="skill">C#</div><div class="skill">JavaScript</div><div class="skill">Java</div><div class="skill">SQL</div></div></div>
-          <div class="skill-group reveal"><h3>Web y backend</h3><div class="skills-grid"><div class="skill">Node.js</div><div class="skill">Express.js</div><div class="skill">.NET (Windows Forms)</div><div class="skill">HTML5 / CSS3</div><div class="skill">Tailwind CSS</div></div></div>
+          <div class="skill-group reveal"><h3>Web y backend</h3><div class="skills-grid"><div class="skill">Node.js</div><div class="skill">Express.js</div><div class="skill">.NET (Windows Forms)</div><div class="skill">HTML5 / CSS3</div><div class="skill">Tailwind CSS</div><div class="skill">APIs REST / OAuth 2.0</div></div></div>
           <div class="skill-group reveal"><h3>Bases de datos</h3><div class="skills-grid"><div class="skill">MySQL</div><div class="skill">Stored procedures y triggers</div><div class="skill">Google Cloud SQL</div><div class="skill">MongoDB</div></div></div>
           <div class="skill-group reveal"><h3>Herramientas y hardware</h3><div class="skills-grid"><div class="skill">Git / GitHub</div><div class="skill">Visual Studio</div><div class="skill">Google Cloud</div><div class="skill">Raspberry Pi 5</div><div class="skill">LangChain</div><div class="skill">Flet</div><div class="skill">CustomTkinter</div><div class="skill">iText / EPPlus</div><div class="skill">PyInstaller</div><div class="skill">Windows API (COM)</div></div></div>
       </div>
@@ -155,9 +155,10 @@
             <div class="project-art"><i class="fa fa-newspaper"></i></div>
             <div class="project-content">
               <h3>ForoLince</h3>
-              <p class="project-sub">Plataforma de noticias y eventos académicos · Equipo</p>
-              <p>Plataforma institucional con acceso por roles (Alumno, Profesor y Administrador). Fui responsable del esquema relacional en MySQL y de la lógica de negocio con stored procedures y triggers. Desplegada en Google Cloud.</p>
-              <ul class="tags"><li>Node.js</li><li>Express.js</li><li>MySQL</li><li>Google Cloud</li></ul>
+              <p class="project-sub">Noticias y eventos académicos · Equipo · Responsable de la base de datos</p>
+              <p>Plataforma institucional para publicar y gestionar noticias y eventos académicos, con tres roles de usuario. Me encargué del diseño de la base de datos y de la lógica de negocio dentro de MySQL.</p>
+              <ul class="project-points"><li>Alumno: se registra a eventos, consulta su grupo y su historial.</li><li>Profesor: publica y edita noticias y eventos, y controla la asistencia de su grupo.</li><li>Administrador: gestiona grupos, alumnos, profesores y carreras.</li><li>Esquema relacional con stored procedures y triggers; desplegada con App Engine, Cloud Build y Cloud SQL.</li></ul>
+              <ul class="tags"><li>Node.js</li><li>Express.js</li><li>MySQL</li><li>Stored procedures</li><li>Google Cloud</li></ul>
               <a class="btn btn-yellow btn-sm" href="https://github.com/ssantyvzz/ForoLince" target="_blank" rel="noopener"><span><i class="fab fa-github"></i> Repositorio</span></a>
             </div>
           </article>
@@ -166,7 +167,8 @@
             <div class="project-content">
               <h3>KardexRead</h3>
               <p class="project-sub">Extractor de kárdex a Excel · Solo</p>
-              <p>App de escritorio para Windows que extrae texto de kárdex en PDF, lo normaliza con patrones y lo exporta a hojas de cálculo .xlsx.</p>
+              <p>Aplicación de escritorio para Windows que automatiza el paso de un kárdex académico en PDF a una hoja de cálculo lista para analizar.</p>
+              <ul class="project-points"><li>Extrae el texto del PDF con iText.</li><li>Normaliza la información e identifica patrones para estructurarla.</li><li>Exporta los datos a .xlsx con EPPlus.</li></ul>
               <ul class="tags"><li>C#</li><li>.NET</li><li>Windows Forms</li><li>iText</li><li>EPPlus</li></ul>
               <a class="btn btn-yellow btn-sm" href="https://github.com/ssantyvzz/KardexRead" target="_blank" rel="noopener"><span><i class="fab fa-github"></i> Repositorio</span></a>
             </div>
@@ -176,8 +178,9 @@
             <div class="project-content">
               <h3>NotyStream</h3>
               <p class="project-sub">Notificaciones de Twitch · Solo</p>
-              <p>Aplicación ligera en la bandeja del sistema que envía notificaciones nativas cuando los canales que sigues inician transmisión.</p>
-              <ul class="tags"><li>Python</li><li>Windows System Tray</li></ul>
+              <p>App ligera para Windows que vive en la bandeja del sistema y avisa con notificaciones nativas cuando los canales que sigues en Twitch inician directo. No necesita el navegador abierto.</p>
+              <ul class="project-points"><li>Lista de canales en directo con categoría, título y espectadores.</li><li>Inicio de sesión con OAuth de Twitch con permiso de solo lectura; el token se guarda cifrado con DPAPI.</li><li>Un solo aviso por directo, pausa de avisos, sonido personalizable e inicio con Windows.</li><li>Distribución en versión ligera o autónoma, con búsqueda de actualizaciones en GitHub.</li></ul>
+              <ul class="tags"><li>C#</li><li>.NET 10</li><li>Twitch API</li><li>OAuth 2.0</li><li>DPAPI</li></ul>
               <a class="btn btn-yellow btn-sm" href="https://github.com/ssantyvzz/NotyStream" target="_blank" rel="noopener"><span><i class="fab fa-github"></i> Repositorio</span></a>
             </div>
           </article>
@@ -196,9 +199,9 @@
             <div class="project-art"><i class="fa fa-globe"></i></div>
             <div class="project-content">
               <h3>Gamma System · Landing page</h3>
-              <p class="project-sub">Sitio corporativo · Equipo</p>
-              <p>Sitio informativo para mejorar la presencia digital de la empresa y captar clientes. Desarrollé cerca del 80% del código a partir de diseños de UI en Figma.</p>
-              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Figma</li></ul>
+              <p class="project-sub">Sitio corporativo · Equipo · Desarrollo front-end</p>
+              <p>Sitio informativo de la empresa para mejorar su presencia digital y captar clientes. Un compañero creó el diseño de UI en Figma y yo lo llevé a código: cerca del 80% del desarrollo técnico del sitio.</p>
+              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Figma → código</li></ul>
               <span class="btn btn-sm btn-private"><span><i class="fa fa-lock"></i> Repositorio privado</span></span>
             </div>
           </article>
