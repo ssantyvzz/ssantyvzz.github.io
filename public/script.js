@@ -56,3 +56,115 @@ themeBtn.addEventListener('click', () => {
   syncThemeLabel();
 });
 syncThemeLabel();
+
+// Carrusel de proyectos: convierte .project-list en un carrusel de 3 posiciones
+(() => {
+  const track = document.querySelector('.project-list');
+  if (!track) return;
+  const cards = [...track.querySelectorAll('.project')];
+  const n = cards.length;
+  if (n < 3) return;
+
+  // El carrusel mueve las tarjetas con transform, así que se les quita la aparición por scroll
+  cards.forEach(c => c.classList.remove('reveal', 'in'));
+
+  // Estructura: .carousel > (.carousel-track + .carousel-nav)
+  const wrap = document.createElement('div');
+  wrap.className = 'carousel';
+  wrap.setAttribute('role', 'region');
+  wrap.setAttribute('aria-roledescription', 'carrusel');
+  wrap.setAttribute('aria-label', 'Proyectos destacados');
+  wrap.tabIndex = 0;
+  track.before(wrap);
+  track.classList.add('carousel-track');
+  wrap.append(track);
+
+  const navBox = document.createElement('div');
+  navBox.className = 'carousel-nav';
+  const makeBtn = (label, icon) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'carousel-btn';
+    b.setAttribute('aria-label', label);
+    b.innerHTML = `<i class="fa ${icon}" aria-hidden="true"></i>`;
+    return b;
+  };
+  const prev = makeBtn('Proyecto anterior', 'fa-chevron-left');
+  const next = makeBtn('Proyecto siguiente', 'fa-chevron-right');
+  const dotsBox = document.createElement('div');
+  dotsBox.className = 'carousel-dots';
+  navBox.append(prev, dotsBox, next);
+  wrap.append(navBox);
+
+  let cur = 0;
+  const mod = (i) => ((i % n) + n) % n;
+
+  const dots = cards.map((card, i) => {
+    const d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'carousel-dot';
+    const title = card.querySelector('h3')?.textContent.trim() || `Proyecto ${i + 1}`;
+    d.setAttribute('aria-label', `Ir a ${title}`);
+    d.addEventListener('click', () => goTo(i));
+    dotsBox.append(d);
+    return d;
+  });
+
+  function render() {
+    cards.forEach((card, i) => {
+      const diff = mod(i - cur);
+      const pos = diff === 0 ? 'center' : diff === 1 ? 'right' : diff === n - 1 ? 'left' : 'hidden';
+      card.classList.remove('is-center', 'is-left', 'is-right', 'is-hidden');
+      card.classList.add('is-' + pos);
+      const active = pos === 'center';
+      card.setAttribute('aria-hidden', String(!active));
+      // Solo los enlaces de la tarjeta central se alcanzan con el teclado
+      card.querySelectorAll('a,button').forEach(el => { el.tabIndex = active ? 0 : -1; });
+    });
+    dots.forEach((d, i) => {
+      d.classList.toggle('active', i === cur);
+      d.setAttribute('aria-current', String(i === cur));
+    });
+  }
+
+  function goTo(i) {
+    cur = mod(i);
+    render();
+  }
+
+  prev.addEventListener('click', () => goTo(cur - 1));
+  next.addEventListener('click', () => goTo(cur + 1));
+
+  // Teclado: flechas con el carrusel enfocado
+  wrap.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(cur - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(cur + 1); }
+  });
+
+  // Deslizar con el dedo o el mouse
+  let startX = null;
+  let swiped = false;
+  track.addEventListener('pointerdown', (e) => { startX = e.clientX; swiped = false; });
+  track.addEventListener('pointerup', (e) => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 50) {
+      swiped = true;
+      goTo(cur + (dx < 0 ? 1 : -1));
+    }
+  });
+  track.addEventListener('pointercancel', () => { startX = null; });
+
+  // Clic en una tarjeta lateral: la lleva al centro (y no abre sus enlaces)
+  track.addEventListener('click', (e) => {
+    if (swiped) { swiped = false; e.preventDefault(); e.stopPropagation(); return; }
+    const card = e.target.closest('.project');
+    if (!card || card.classList.contains('is-center')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    goTo(cards.indexOf(card));
+  }, true);
+
+  render();
+})();
