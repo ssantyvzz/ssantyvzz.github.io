@@ -110,6 +110,13 @@ syncThemeLabel();
     return d;
   });
 
+  // Todas las tarjetas toman la altura de la más alta
+  function fit() {
+    cards.forEach(c => { c.style.height = ''; });
+    const h = Math.max(...cards.map(c => c.offsetHeight));
+    cards.forEach(c => { c.style.height = h + 'px'; });
+  }
+
   function render() {
     cards.forEach((card, i) => {
       const diff = mod(i - cur);
@@ -125,6 +132,7 @@ syncThemeLabel();
       d.classList.toggle('active', i === cur);
       d.setAttribute('aria-current', String(i === cur));
     });
+    fit();
   }
 
   function goTo(i) {
@@ -165,6 +173,10 @@ syncThemeLabel();
     e.stopPropagation();
     goTo(cards.indexOf(card));
   }, true);
+
+  // Recalcular la altura si cambia el tamaño de la ventana o terminan de cargar las fuentes
+  window.addEventListener('resize', fit);
+  if (document.fonts) document.fonts.ready.then(fit);
 
   render();
 })();

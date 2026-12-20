@@ -141,7 +141,7 @@ a{color:inherit}
 
 /* Carrusel (lo arma script.js; sin JS se ve como lista) */
 .carousel{--step:calc(100% + 28px);position:relative;margin-top:34px;padding:12px 0 4px;overflow-x:clip}
-.carousel-track{margin-top:0;gap:0;touch-action:pan-y}
+.carousel-track{margin-top:0;gap:0;touch-action:pan-y;align-items:start}
 .carousel-track .project{grid-area:1/1;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .45s,visibility .45s}
 .carousel-track .project.is-center{z-index:3;box-shadow:0 28px 60px -18px rgba(0,0,0,.5)}
 .carousel-track .project.is-left,.carousel-track .project.is-right{opacity:.45;z-index:2;cursor:pointer}
@@ -196,9 +196,10 @@ a.contact-card:hover{transform:translateY(-6px)}
   .nav-links .btn{margin:6px 0 0;justify-content:center}
 }
 @media (max-width:760px){
-  .project{grid-template-columns:1fr;width:min(960px,86vw)}
-  .project-art{aspect-ratio:16/6;font-size:3rem}
-  .project-content{padding:6px 20px 22px}
+  .project{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;width:min(960px,86vw)}
+  .project-art{aspect-ratio:auto;height:140px;min-width:0;font-size:3rem}
+  .project-content{min-width:0;padding:6px 20px 22px}
+  .project-points{display:none}
   .carousel{--step:90%}   /* deja asomar las tarjetas vecinas */
 }
 @media (prefers-reduced-motion:reduce){
